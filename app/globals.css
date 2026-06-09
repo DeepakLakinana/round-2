@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .text-shadow-cyan {
+    text-shadow: 0 0 10px rgba(0, 240, 255, 0.5), 0 0 20px rgba(0, 240, 255, 0.3);
+  }
+  .text-shadow-magenta {
+    text-shadow: 0 0 10px rgba(255, 45, 120, 0.5), 0 0 20px rgba(255, 45, 120, 0.3);
+  }
+  .text-shadow-green {
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.8), 0 0 20px rgba(0, 255, 136, 0.4);
+  }
+  .text-shadow-red {
+    text-shadow: 0 0 10px rgba(255, 48, 64, 0.8), 0 0 20px rgba(255, 48, 64, 0.4);
+  }
+  
+  .extreme-aberration {
+    text-shadow: 8px 0 #ff0040, -8px 0 #00f0ff, 0 5px #ff00ff !important;
+    animation: extreme-aberration 0.08s steps(1) infinite !important;
+  }
+}
+
+:root {
+  --cyan: #00f0ff;
+  --magenta: #ff2d78;
+  --red: #ff3040;
+  --green: #00ff88;
+  --bg-deep: #06080a;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: #c0c8d8;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* CRT Effects */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 9998;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0, 0, 0, 0.6) 100%);
+  pointer-events: none;
+  z-index: 9997;
+}
+
+.scan-line {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, transparent 5%, rgba(0, 240, 255, 0.1) 30%, rgba(0, 240, 255, 0.2) 50%, rgba(0, 240, 255, 0.1) 70%, transparent 95%);
+  pointer-events: none;
+  z-index: 9999;
+  animation: scan-sweep 6s linear infinite;
+}
+
+@keyframes scan-sweep {
+  from { top: -3px; }
+  to { top: 100vh; }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+
+/* Glitch Animations */
+@keyframes extreme-aberration {
+  0% { text-shadow: 8px 0 #ff0040, -8px 0 #00f0ff, 0 5px #ff00ff; }
+  20% { text-shadow: -6px 3px #ff0040, 6px -3px #00f0ff, 3px -6px #ff00ff; }
+  40% { text-shadow: 10px -2px #ff0040, -10px 2px #00f0ff, -5px 8px #ff00ff; }
+  60% { text-shadow: -8px 5px #ff0040, 8px -5px #00f0ff, 6px 4px #ff00ff; }
+  80% { text-shadow: 5px 8px #ff0040, -5px -8px #00f0ff, -8px -3px #ff00ff; }
+  100% { text-shadow: -10px 0 #ff0040, 10px 0 #00f0ff, 0 -7px #ff00ff; }
+}
+
+@keyframes screen-tear {
+  0% { clip-path: inset(0 0 95% 0); transform: translate(15px, 0); filter: invert(0); }
+  5% { clip-path: inset(10% 0 85% 0); transform: translate(-10px, 0); }
+  10% { clip-path: inset(20% 0 60% 0); transform: translate(8px, 0); }
+  15% { clip-path: inset(40% 0 40% 0); transform: translate(-12px, 0); filter: invert(1); }
+  20% { clip-path: inset(50% 0 30% 0); transform: translate(6px, 0); }
+  25% { clip-path: inset(60% 0 20% 0); transform: translate(-8px, 0); }
+  30% { clip-path: inset(70% 0 10% 0); transform: translate(14px, 0); filter: hue-rotate(90deg); }
+  35% { clip-path: inset(80% 0 5% 0); transform: translate(-5px, 0); }
+  40% { clip-path: inset(5% 0 70% 0); transform: translate(10px, 0); }
+  45% { clip-path: inset(30% 0 50% 0); transform: translate(-15px, 0); filter: invert(1) hue-rotate(180deg); }
+  50% { clip-path: inset(0 0 0 0); transform: translate(0); filter: invert(1); }
+  55% { clip-path: inset(15% 0 75% 0); transform: translate(12px, 0); }
+  60% { clip-path: inset(45% 0 35% 0); transform: translate(-8px, 0); filter: hue-rotate(270deg); }
+  65% { clip-path: inset(65% 0 15% 0); transform: translate(6px, 0); }
+  70% { clip-path: inset(85% 0 5% 0); transform: translate(-10px, 0); filter: invert(0); }
+  75% { clip-path: inset(0 0 0 0); transform: translate(0); filter: hue-rotate(180deg) saturate(5); }
+  80% { clip-path: inset(25% 0 55% 0); transform: translate(15px, 0); }
+  85% { clip-path: inset(55% 0 25% 0); transform: translate(-12px, 0); filter: invert(1) hue-rotate(45deg); }
+  90% { clip-path: inset(75% 0 10% 0); transform: translate(8px, 0); }
+  95% { clip-path: inset(0 0 0 0); transform: translate(0); filter: invert(1) hue-rotate(90deg); }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0); filter: none; }
+}
+
+.glitch-active {
+  animation: screen-tear 0.15s steps(1) infinite;
+}
+
+.image-inverted {
+  filter: invert(1) hue-rotate(180deg) saturate(3) !important;
+}
+
+/* Custom Scrollbar for Sidebar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0c10;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a3040;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a4055;
+}
